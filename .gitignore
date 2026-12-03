@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+results/
+experiments/results/
+logs/
+outputs/
+renders/
+showcase/

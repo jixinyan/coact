@@ -1,0 +1,8 @@
+CoAct
+Copyright 2026 the CoAct authors
+
+This product depends on, and does not include:
+- DAPM-Bench (Apache License 2.0), https://github.com/jixinyan/dapm-bench, as a git submodule at
+  third_party/dapm-bench;
+- HexaShell (Apache License 2.0), https://github.com/HexaFuture/HexaShell, inside DAPM-Bench's checkout;
+- ActiveArena (MIT License), https://github.com/leeibo/ActiveArena, installed by scripts/activearena/setup.sh.

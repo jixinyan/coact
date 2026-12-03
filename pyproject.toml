@@ -1,0 +1,25 @@
+[project]
+name = "coact"
+version = "1.0.0"
+description = "CoAct: two coding agents share one two-armed robot"
+requires-python = ">=3.10"
+license = "Apache-2.0"
+dependencies = ["numpy", "pyyaml"]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["coact*"]
+
+[tool.setuptools.package-data]
+"*" = ["*.md", "*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["sim: needs a simulator's venv and a GPU"]
+addopts = "-m 'not sim'"
