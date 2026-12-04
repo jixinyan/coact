@@ -1,7 +1,7 @@
 # ActiveArena's Astribot S1: robot, action, cameras, tasks, policy interface
 
 Reference for driving ActiveArena (<https://github.com/leeibo/ActiveArena>, MIT, commit `1bf2c77`) from
-HexaShell and CoAct. ActiveArena vendors a RoboTwin snapshot (`RoboTwin_Astribot@53e5fc8`) with
+CoAct's agents. ActiveArena vendors a RoboTwin snapshot (`RoboTwin_Astribot@53e5fc8`) with
 SAPIEN 3.0.0b1, mplib 0.2.1, torch 2.4.1 and cuRobo `d64c4b0`. File references are to the ActiveArena
 checkout (`envs/_base_task.py:6414` = line 6414) or to the S1 asset folder
 `assets/embodiments/astribot_descriptions_texture/` (`config.yml`, `astribot_whole_body_maniskill_merged.urdf`,
@@ -11,7 +11,7 @@ from ActiveArena-Assets `819632d`). Measured numbers are marked *(measured)* wit
 
 The S1 is one articulation (`config.yml`: `dual_arm: true`, `robot_pose: [0, -0.45, -0.15]`, turned 90
 degrees about z): its root stands at (0, -0.45, -0.15) and it faces world +y. World frame as in
-RoboTwin and HexaShell: x to the robot's right, y away from it, z up.
+RoboTwin: x to the robot's right, y away from it, z up.
 
 | part | joints (URDF names) | range (rad, URDF) | start (`config.yml`) |
 |---|---|---|---|
@@ -72,7 +72,7 @@ The "18-dimensional action" of ActiveArena's README and policies (`policy/starvl
 and head pitch **absolute**; the policy adapter turns it into the 19 above with head yaw delta 0. The
 policies therefore never turn the head's yaw (it is coaxial with the torso's); the environment can.
 
-On HexaShell's wire (`coact_aa`, `act`): **19 absolute targets**, `[left 7, left grip, right 7, right grip,
+On the episode server's wire (`coact_aa`, `act`): **19 absolute targets**, `[left 7, left grip, right 7, right grip,
 head yaw, head pitch, torso yaw]` (`coact_aa/protocol.py`); the server makes the deltas.
 
 One `take_action` (`envs/_base_task.py:6483-6723`) is one step (`take_action_cnt += 1`):
@@ -86,7 +86,7 @@ One `take_action` (`envs/_base_task.py:6483-6723`) is one step (`take_action_cnt
   once (`eval_success = True`, or `mark_eval_failure(...)` sets `eval_failed`).
 - `take_action` does nothing once `take_action_cnt >= step_lim` or `eval_done` (`eval_success or eval_failed`).
 
-The simulation does not move between calls: the episode is paused while a policy (or HexaShell) thinks.
+The simulation does not move between calls: the episode is paused while a policy (or an agent) thinks.
 
 ## 3. Cameras
 
@@ -103,7 +103,7 @@ cam2world_gl, rgb}`, `joint_action = {left_arm, left_gripper, right_arm, right_g
 visibility masks; `_base_task.py:5393-5435`) that a fair policy must not read. Cameras are free SAPIEN
 cameras re-posed from their links in `_update_render()`; rendering is ray traced (32 spp, OIDN).
 
-HexaShell (`coact_aa`) names them `head` (camera_head), `left_wrist`, `right_wrist` and turns the wrist
+`coact_aa` names them `head` (camera_head), `left_wrist`, `right_wrist` and turns the wrist
 cameras on; depth comes from SAPIEN's `Position` picture, the robot's pixels from `Segmentation`.
 
 ## 4. Tasks

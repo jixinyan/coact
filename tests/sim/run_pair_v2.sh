@@ -18,11 +18,11 @@ for S in $SCENARIOS; do
     --out "$OUT/server" > "$OUT/server.log" 2>&1 &
   SERVER=$!
   trap 'kill $SERVER 2>/dev/null || true' EXIT
-  $HEXASHELL_PY -m coact.run_pair --task "$TASK" --seed "$SEED" --sim-socket "$SOCK" --out "$OUT/pair" \
+  $AGENT_PY -m coact.run_pair --task "$TASK" --seed "$SEED" --sim-socket "$SOCK" --out "$OUT/pair" \
     --set script="$COACT_ROOT/tests/sim/scripts/v2_${S}_{role}.py" --set max_turns=3 > "$OUT/run_pair.log" 2>&1
   wait $SERVER || true
   trap - EXIT
-  $HEXASHELL_PY - "$OUT" "$S" <<'PY'
+  $AGENT_PY - "$OUT" "$S" <<'PY'
 import json, sys
 from pathlib import Path
 

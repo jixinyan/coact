@@ -1,7 +1,7 @@
 """A batch of ActiveArena episodes played by HexaShell: tasks x the first N seeds of a part of their seed lists,
 several at once over a few GPUs, and a summary per task.
 
-    source scripts/activearena/env.sh && $HEXASHELL_PY scripts/activearena/batch.py \\
+    source scripts/activearena/env.sh && $AGENT_PY scripts/activearena/batch.py \\
         --name baseline-1 --runs 3 --gpus 1,6,7 --per-gpu 2 -- \\
         --set api_base=URL --set api_key_file=FILE --set model=MODEL
 

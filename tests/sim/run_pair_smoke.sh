@@ -13,10 +13,10 @@ $ROBOTWIN_PY -m dapm_bench.sim.server --socket "$SOCK" --mode realtime --rtf 1.0
   --out "$OUT/server" > "$OUT/server.log" 2>&1 &
 SERVER=$!
 trap 'kill $SERVER 2>/dev/null || true' EXIT
-$HEXASHELL_PY -m coact.run_pair --task "$TASK" --seed "$SEED" --sim-socket "$SOCK" --out "$OUT/pair" \
+$AGENT_PY -m coact.run_pair --task "$TASK" --seed "$SEED" --sim-socket "$SOCK" --out "$OUT/pair" \
   --set script="$COACT_ROOT/tests/sim/scripts/smoke_{role}.py" --set max_turns=4
 wait $SERVER || true
-$HEXASHELL_PY - "$OUT" <<'PY'
+$AGENT_PY - "$OUT" <<'PY'
 import json, sys
 from pathlib import Path
 out = Path(sys.argv[1])

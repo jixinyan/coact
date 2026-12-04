@@ -5,9 +5,9 @@ set -euo pipefail
 TASK=${TASK:-check_cola_color}
 SEED=${SEED:-100000}
 OUT=$(mktemp -d /tmp/coact_aa_pair.XXXXXX)
-$HEXASHELL_PY -m coact_aa.run_pair --task "$TASK" --seed "$SEED" --out "$OUT" \
+$AGENT_PY -m coact_aa.run_pair --task "$TASK" --seed "$SEED" --out "$OUT" \
   --set script="$PWD/tests/sim/aa_scripts/smoke_{role}.py" --set max_turns=4 | tail -1
-$HEXASHELL_PY - "$OUT" <<'PY'
+$AGENT_PY - "$OUT" <<'PY'
 import json, sys
 from pathlib import Path
 out = Path(sys.argv[1])

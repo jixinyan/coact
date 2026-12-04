@@ -3,7 +3,7 @@
 Two coding agents share one two-armed robot. The **Manipulation agent** does the task's manipulation; the
 **Perception agent** finds out what the task needs to know. Each starts with one arm, and the arms change hands as
 the task needs them: whoever has a free arm and lacks information looks for it. Both write programs against the
-robot (each is a [HexaShell](https://github.com/HexaFuture/HexaShell) agent), and both see every camera.
+robot, and both see every camera.
 
 Project page, with real episodes in 3D: <https://jixinyan.github.io/coact-page/>
 
@@ -30,36 +30,36 @@ Project page, with real episodes in 3D: <https://jixinyan.github.io/coact-page/>
 
 ## Install
 
-CoAct runs on DAPM-Bench, a submodule here, which brings HexaShell with it. Clone both (not HexaShell's own
-submodules, which RoboTwin does not need) and set up the benchmark's environments:
+CoAct runs on DAPM-Bench, a submodule here, which brings the agent runtime with it. Clone both (not the
+runtime's own submodules, which RoboTwin does not need) and set up the benchmark's environments:
 
 ```bash
 git clone https://github.com/jixinyan/coact.git
 cd coact
 git submodule update --init third_party/dapm-bench
-git -C third_party/dapm-bench submodule update --init third_party/hexashell
+git -C third_party/dapm-bench submodule update --init
 BASE_PY=/path/to/python3.11 bash third_party/dapm-bench/scripts/setup.sh
 source scripts/env.sh
-$HEXASHELL_PY -m pytest -q
+$AGENT_PY -m pytest -q
 ```
 
 The agents need an OpenAI-compatible model endpoint (`--set api_base=URL --set api_key_file=FILE
---set model=MODEL`) and HexaShell's SAM3 service for segmentation (see HexaShell's README).
+--set model=MODEL`) and a SAM3 service for segmentation (DAPM-Bench's README says how to start it).
 
 ## Run
 
 ```bash
 source scripts/env.sh
 
-# CoAct beside the single-agent baseline on every DAPM-Bench task (the benchmark's evaluator)
-$HEXASHELL_PY -m coact.bench --tasks demo --tiers easy hard --seeds-per 3 --methods coact hexashell \
+# CoAct on every DAPM-Bench task (the benchmark's evaluator)
+$AGENT_PY -m coact.bench --tasks demo --tiers easy hard --seeds-per 3 --methods coact \
     --gpus 0 --parallel 3 --out results/dapm --set api_base=URL --set api_key_file=FILE --set model=MODEL
 
 # one episode on a running episode server
-$HEXASHELL_PY -m coact.run_pair --task which_cup_full --seed 3 --sim-socket /tmp/sim.sock --out results/one
+$AGENT_PY -m coact.run_pair --task which_cup_full --seed 3 --sim-socket /tmp/sim.sock --out results/one
 
 # scripted pairs on the simulator, no model calls (the board, hand-overs, refusals, alerts)
-HEXA_EGL_DEVICE=0 bash tests/sim/run_pair_v2.sh
+RENDER_GPU=0 bash tests/sim/run_pair_v2.sh
 ```
 
 ActiveArena: `scripts/activearena/setup.sh` installs its simulator, `scripts/activearena/env.sh` loads it, and
@@ -77,7 +77,7 @@ the robot, its actions, cameras, tasks and the policy interface).
 | `coact/prompts/` | the shared rules and the two roles |
 | `coact_aa/` | the same pair on ActiveArena's Astribot S1 |
 | `experiments/` | an episode's timeline and keyframe videos |
-| `third_party/dapm-bench` | DAPM-Bench, a submodule (with HexaShell inside it) |
+| `third_party/dapm-bench` | DAPM-Bench, a submodule (with the agent runtime inside it) |
 
 ## License
 
